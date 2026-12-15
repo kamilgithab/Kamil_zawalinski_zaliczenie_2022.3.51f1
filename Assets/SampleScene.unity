@@ -627,7 +627,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BoundingShape2D: {fileID: 1590965900}
+  m_BoundingShape2D: {fileID: 1590965903}
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
@@ -763,7 +763,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.32285, y: -1.62, z: -10}
+  m_LocalPosition: {x: 1.0802357, y: 1.2196699, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1916,7 +1916,7 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_UsedByComposite: 1
   m_Offset: {x: 18.726341, y: -0.9500599}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -1957,10 +1957,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41cce8d0409d1a94db9842b797487e84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExtendCameraBounds
-  bounds: {fileID: 0}
+  boxBounds: {fileID: 1590965900}
   compositeBounds: {fileID: 1590965903}
   confiner: {fileID: 491836210}
-  player: {fileID: 1590965901}
+  player: {fileID: 1552641785}
   extendAt: 30
   extendBy: 100
 --- !u!66 &1590965903
@@ -1992,16 +1992,30 @@ CompositeCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
-  m_GenerationType: 0
+  m_GeometryType: 1
+  m_GenerationType: 1
   m_EdgeRadius: 0
-  m_ColliderPaths: []
+  m_ColliderPaths:
+  - m_Collider: {fileID: 1590965900}
+    m_ColliderPaths:
+    - - X: 482197184
+        Y: 48017376
+      - X: -107670368
+        Y: 48017376
+      - X: -107670368
+        Y: -67018576
+      - X: 482197184
+        Y: -67018576
   m_CompositePaths:
-    m_Paths: []
+    m_Paths:
+    - - {x: 48.21969, y: -6.7018576}
+      - {x: 48.21969, y: 4.801738}
+      - {x: -10.767037, y: 4.801708}
+      - {x: -10.767007, y: -6.7018576}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -2014,7 +2028,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590965899}
-  m_BodyType: 1
+  m_BodyType: 2
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
