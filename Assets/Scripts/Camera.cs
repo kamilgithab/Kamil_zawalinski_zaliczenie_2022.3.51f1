@@ -4,6 +4,7 @@ using Cinemachine;
 public class ExtendCameraBounds : MonoBehaviour
 {
     public BoxCollider2D bounds;
+    public CompositeCollider2D compositeBounds;
     public CinemachineConfiner2D confiner;
     public Transform player;
 
