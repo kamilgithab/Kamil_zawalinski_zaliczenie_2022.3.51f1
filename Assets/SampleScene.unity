@@ -3555,12 +3555,28 @@ PrefabInstance:
       value: 4700
       objectReference: {fileID: 0}
     - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
+      propertyPath: jumpForce
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
+      propertyPath: coyoteTime
+      value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
       propertyPath: groundDrag
       value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
+      propertyPath: AirMultiplier
+      value: 0.775
+      objectReference: {fileID: 0}
+    - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
       propertyPath: coyoteTimeCounter
       value: 0.065
+      objectReference: {fileID: 0}
+    - target: {fileID: 875314863493622618, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
+      propertyPath: edgeJumpMultiplier
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 1107639957024382193, guid: 2cf694f6beecf38439377a5f44ebf0c4, type: 3}
       propertyPath: m_Name

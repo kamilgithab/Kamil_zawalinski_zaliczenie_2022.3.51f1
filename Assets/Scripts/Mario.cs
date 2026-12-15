@@ -10,6 +10,7 @@ public class Mario : MonoBehaviour
     public float runSpeed = 5f;
     public float airRunSpeed = 2f;
     public float jumpForce = 2f;
+    public float AirMultiplier = 0.7f;
     public bool grounded;
     public LayerMask groundLayer;
     public Animator anim;
@@ -32,17 +33,19 @@ public class Mario : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         canDash = true;
-
+        
         // Cursor.lockState = CursorLockMode.Locked;
         // Cursor.visible = false;
     }
 
     void FixedUpdate()
     {
-        grounded = Physics2D.Raycast(transform.position, Vector2.down, 0.7f, groundLayer);
+        
     }
     void Update()
     {
+        grounded = Physics2D.Raycast(transform.position, Vector2.down, 0.7f, groundLayer);
+        
         //coyoteTime
         if (grounded)
         {
@@ -70,7 +73,7 @@ public class Mario : MonoBehaviour
             }
         
             //movement
-            if (grounded && rb.velocity.y <= 0)
+            if (grounded)
             {
                 rb.drag = groundDrag;
             }
@@ -94,9 +97,17 @@ public class Mario : MonoBehaviour
         //jumping
         if (Input.GetKeyDown(KeyCode.Space) && coyoteTimeCounter > 0 && !isDashing)
         {
-            rb.drag = groundDrag;
+            //rb.drag = groundDrag;
             rb.velocity = new Vector2(rb.velocity.x, 0);
-            rb.AddForce(new Vector2(0, jumpForce * 10), ForceMode2D.Impulse);
+            if(rb.drag == airDrag)
+            {
+                rb.velocity = new Vector2(rb.velocity.x, jumpForce * AirMultiplier);
+            }
+            else
+            {
+                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            }
+            //rb.AddForce(new Vector2(0, jumpForce * 10), ForceMode2D.Impulse);
             coyoteTimeCounter = 0;
         }
         //jumping
@@ -154,6 +165,7 @@ public class Mario : MonoBehaviour
         if(dashDir == Vector2.zero)
         {
             dashDir = new Vector2(facingRight ? 1 : -1, 0);
+            rb.AddForce(dashDir.normalized * dashPower, ForceMode2D.Impulse);
         }
         else if (dashDir == new Vector2(0,1))
         {
@@ -163,6 +175,7 @@ public class Mario : MonoBehaviour
         {
             rb.AddForce(dashDir.normalized * dashPower, ForceMode2D.Impulse);
         }
+        
         yield return new WaitForSeconds(dashDuration);
         rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * 0.35f);
 
