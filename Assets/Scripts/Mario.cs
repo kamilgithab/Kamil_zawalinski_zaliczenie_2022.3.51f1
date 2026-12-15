@@ -189,6 +189,9 @@ public class Mario : MonoBehaviour
     }
     void OCollisionEnter2D(Collision2D collision)
     {
-        
+        if (isDashing)
+        {
+            //collision.gameObject.GetComponent<Goomba>().
+        }
     }
 }
